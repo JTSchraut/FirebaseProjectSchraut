@@ -13,22 +13,36 @@ import FirebaseDatabase
 import FirebaseFirestore
 class Course{
     var ref = Database.database().reference()
-    var difficulty = 0
+    var difficulty = 0.0
     var name: String
-    var subject: String
-    //days of hw per week 0-5
-    var homeworkFrequency = 0
     
-    init(difficulty: Int = 0, name: String, subject: String, homeworkFrequency: Int = 0) {
-      
-        self.difficulty = difficulty
+    var teacher: String
+   
+    var review: String
+    
+    init(dict: [String : Any]) {
+        name = dict["name"] as! String
+        teacher = dict["teacher"] as! String
+        review = dict["review"] as! String
+        difficulty = dict["difficulty"] as? Double ?? -1.0
+        
+    }
+    
+    init(difficulty: Float, name: String, teacher: String, review: String) {
+        self.teacher = teacher
+        self.difficulty = Double(difficulty)
         self.name = name
-        self.subject = subject
-        self.homeworkFrequency = homeworkFrequency
+
+        self.review = review
     }
     
     func update(){
-      print(  "\(ref.child("test").accessibilityElementCount())")
+      
+    }
+    
+    func save(){
+        let dict = ["name":name,  "difficulty":difficulty,  "teacher":teacher, "review": review] as [String : Any]
+        ref.child("CourseReviews").childByAutoId().setValue(dict)
     }
     
 }
